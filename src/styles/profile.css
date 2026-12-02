@@ -724,3 +724,57 @@ img.profile-page-photo {
   color: var(--page-ink);
   font: inherit;
 }
+
+.alumni-editor-fields,
+.alumni-history {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.alumni-history {
+  margin-block: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--profile-line);
+  border-radius: 0.625rem;
+}
+
+.alumni-history legend {
+  padding-inline: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.alumni-editor-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.alumni-overview .profile-page-card {
+  overflow-wrap: anywhere;
+}
+
+.alumni-overview .profile-page-info-grid a,
+.alumni-overview-list a {
+  color: var(--page-gold);
+}
+
+.alumni-overview .profile-page-tag {
+  white-space: normal;
+}
+
+.alumni-overview-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.alumni-overview .alumni-overview-message {
+  margin-top: 1rem;
+}
