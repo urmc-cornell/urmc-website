@@ -125,9 +125,11 @@ begin
   reply := public.before_user_created_cornell('{"user":{"email":"ab123@cornell.edu","app_metadata":{"provider":"google"}}}');
   if reply <> '{}'::jsonb then raise exception 'Cornell Google signup rejected'; end if;
   reply := public.before_user_created_cornell('{"user":{"email":"ab123@gmail.com","app_metadata":{"provider":"google"}}}');
-  if not reply ? 'error' then raise exception 'Gmail signup accepted'; end if;
-  reply := public.before_user_created_cornell('{"user":{"email":"ab123@cornell.edu.attacker.test","app_metadata":{"provider":"google"}}}');
-  if not reply ? 'error' then raise exception 'spoofed domain accepted'; end if;
+  if reply <> '{}'::jsonb then raise exception 'Personal Google signup rejected'; end if;
+  reply := public.before_user_created_cornell('{"user":{"email":"ab123@gmail.com","app_metadata":{"provider":"google"},"is_anonymous":true}}');
+  if not reply ? 'error' then raise exception 'anonymous signup accepted'; end if;
+  reply := public.before_user_created_cornell('{"user":{"app_metadata":{"provider":"google"}}}');
+  if not reply ? 'error' then raise exception 'Google signup without an email accepted'; end if;
   reply := public.before_user_created_cornell('{"user":{"email":"ab123@cornell.edu","app_metadata":{"provider":"email"},"user_metadata":{"provider":"google"}}}');
   if not reply ? 'error' then raise exception 'password signup accepted'; end if;
   reply := public.before_user_created_cornell('{}');
@@ -135,4 +137,4 @@ begin
   execute 'reset role';
 end $$;
 rollback;
-select 'PASS: identity linking, conflict rejection, domain hook, own-row RLS, public projections, denied writes, bans, account deletion; all fixtures rolled back' result;
+select 'PASS: identity linking, conflict rejection, Google signup hook, own-row RLS, public projections, denied writes, bans, account deletion; all fixtures rolled back' result;

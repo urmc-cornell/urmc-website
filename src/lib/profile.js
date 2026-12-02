@@ -1,4 +1,5 @@
 import { supabase } from './supabaseClient.js';
+import { linkStudentMember } from './auth.js';
 import { currentSemester } from './semester.js';
 
 export const HEADSHOT_BUCKET = 'member-headshots';
@@ -19,9 +20,8 @@ export function countAttendance(rows) {
 // Returns { member, points, attendance } for the signed-in user, or
 // { member: null } when the account has no linked member record yet.
 export async function loadMyProfile() {
-  const { data: memberId, error: linkError } = await supabase.rpc('link_my_member');
-  if (linkError) throw linkError;
-  if (!memberId) return { member: null, points: 0 };
+  const { memberId, requiresCornell } = await linkStudentMember();
+  if (!memberId) return { member: null, points: 0, requiresCornell };
 
   const semester = currentSemester();
   const [member, points, hosted] = await Promise.all([

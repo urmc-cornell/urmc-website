@@ -2,7 +2,7 @@ import { countAttendance, headshotPathFromUrl, loadMyProfile, replaceHeadshot, v
 import { buildPatch } from '../pages/Profile.js';
 import { currentSemester } from './semester.js';
 import { supabase } from './supabaseClient.js';
-jest.mock('./supabaseClient.js', () => ({ supabase: { rpc: jest.fn(), from: jest.fn(), storage: { from: jest.fn() } } }));
+jest.mock('./supabaseClient.js', () => ({ supabase: { auth: { getUser: jest.fn() }, rpc: jest.fn(), from: jest.fn(), storage: { from: jest.fn() } } }));
 
 function query(result) {
   const chain = { select: () => chain, eq: () => chain, single: () => Promise.resolve(result), then: (r, j) => Promise.resolve(result).then(r, j) };
@@ -16,7 +16,8 @@ beforeEach(() => jest.resetAllMocks());
 
 test('unlinked accounts return no member without reading tables', async () => {
   supabase.rpc.mockResolvedValue({ data: null, error: null });
-  await expect(loadMyProfile()).resolves.toEqual({ member: null, points: 0 });
+  supabase.auth.getUser.mockResolvedValue({ data: { user: { email: 'example@gmail.com' } }, error: null });
+  await expect(loadMyProfile()).resolves.toEqual({ member: null, points: 0, requiresCornell: true });
   expect(supabase.from).not.toHaveBeenCalled();
 });
 

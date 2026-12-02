@@ -33,18 +33,15 @@ function ArrowIcon() {
   );
 }
 
-// Figma: gold Member Portal on the home page, outlined on other pages,
-// and Sign Out on the portal itself. Member Portal goes straight to Google
-// sign-in when signed out, and to the portal once signed in.
 function AuthButton() {
-  const { user, loading, signInWithGoogle, signOut } = useAuth();
+  const { user, signOut } = useAuth();
   const path = window.location.pathname;
 
-  if (path === '/profile') {
+  if (path === '/profile' || path === '/alumni/profile') {
     return (
       <button
         type="button"
-        // Hold the space until sign-in is confirmed; signed-out visitors are sent home.
+        // Hold the space until sign-in is confirmed; signed-out visitors are redirected.
         className={`nav-auth-btn nav-auth-btn--outline${user ? '' : ' nav-auth-btn--pending'}`}
         onClick={() => signOut().catch(err => console.error('Error updating sign-in:', err))}
       >
@@ -53,14 +50,8 @@ function AuthButton() {
     );
   }
 
-  const handlePortalClick = (e) => {
-    if (user || loading) return;
-    e.preventDefault();
-    signInWithGoogle().catch(err => console.error('Error updating sign-in:', err));
-  };
-
   return (
-    <a href="/profile" onClick={handlePortalClick} className={`nav-auth-btn nav-auth-btn--${path === '/' ? 'gold' : 'outline'}`}>
+    <a href="/portal" className={`nav-auth-btn nav-auth-btn--${path === '/' ? 'gold' : 'outline'}`}>
       Member Portal <ArrowIcon />
     </a>
   );
