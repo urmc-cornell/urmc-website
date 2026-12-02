@@ -13,6 +13,7 @@ import Leaderboard from "./pages/Leaderboard.js";
 import Profile from "./pages/Profile.js";
 
 import MemberPortal from "./pages/MemberPortal.js";
+import AlumniClaim from "./pages/AlumniClaim.js";
 import AlumniProfile from "./pages/AlumniProfile.js";
 import AuthCallback from "./pages/AuthCallback.js";
 
@@ -30,6 +31,7 @@ const PAGES = {
   '/portal': MemberPortal,
   '/profile': Profile,
   '/alumni/profile': AlumniProfile,
+  '/alumni/claim': AlumniClaim,
 };
 
 function App() {
