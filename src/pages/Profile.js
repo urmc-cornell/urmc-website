@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import "../styles/profile.css";
-import pinIcon from "../images/pin.svg";
 import "../styles/redesign-hero.css";
 import { useAuth } from "../contexts/AuthContext.js";
+import Field from "../components/ProfileField.js";
+import ProfileActionItems from "../components/ProfileActionItems.js";
+import ProfileHeader from "../components/ProfileHeader.js";
 import { StudentAccessStatus } from "../components/SignInStatus.js";
 import { currentSemesterLabel } from "../lib/semester.js";
 import {
@@ -94,19 +96,6 @@ function validate(form) {
     return `Add at most ${MAX_TOPICS} career interests.`;
   }
   return null;
-}
-
-function Field({ label, hint, required, children }) {
-  return (
-    <label className="profile-field">
-      <span className="profile-field-label">
-        {label}
-        {required && <span className="profile-field-required">*</span>}
-      </span>
-      {hint && <span className="profile-field-hint">{hint}</span>}
-      {children}
-    </label>
-  );
 }
 
 function ProfileForm({ member, onSaved, onBack }) {
@@ -409,28 +398,14 @@ export default function Profile() {
   const member = state.member;
   const interests = member.ask_about ?? [];
   const actionItems = ACTION_ITEMS.map((item) => ({ ...item, done: item.isDone(member) }));
-  const doneCount = actionItems.filter((item) => item.done).length;
 
   return (
     <div className="profile-page redesign-page">
-      {/* Header */}
-      <div className="profile-page-header">
-        <p className="profile-page-hello">Hello!</p>
-        <h1 className="profile-page-name">
-          {member.first_name} {member.last_name}
-        </h1>
-
-        <div className="profile-page-welcome-banner">
-         <img className="profile-page-pin" src={pinIcon} alt="" aria-hidden="true" />
-          <div>
-            <p className="profile-page-welcome-title">Welcome to {currentSemesterLabel()}!</p>
-            <p className="profile-page-welcome-text">
-              We're so glad to have you with us this semester. Check the
-              events calendar and stay active!
-            </p>
-          </div>
-        </div>
-      </div>
+      <ProfileHeader
+        name={`${member.first_name} ${member.last_name}`}
+        title={`Welcome to ${currentSemesterLabel()}!`}
+        description="We're so glad to have you with us this semester. Check the events calendar and stay active!"
+      />
 
       {/* Body */}
       <div className="profile-page-body">
@@ -510,39 +485,7 @@ export default function Profile() {
               </div>
             ) : (
               <>
-                <div className="profile-page-card">
-                  <div className="profile-page-card-row">
-                    <h2 className="profile-page-card-title">Action Items</h2>
-                    <span className="profile-page-muted-small">
-                      {doneCount}/{actionItems.length} done
-                    </span>
-                  </div>
-
-                  <div className="profile-page-checklist">
-                    {actionItems.map((item) => (
-                      <div className="profile-page-check-item" key={item.id}>
-                        <span
-                          className={
-                            "profile-page-checkbox" +
-                            (item.done ? " profile-page-checkbox-done" : "")
-                          }
-                          aria-hidden="true"
-                        >
-                          {item.done ? "✓" : ""}
-                        </span>
-                        <div>
-                          <p className="profile-page-check-label">
-                            {item.label}
-                            {!item.done && (
-                              <span className="profile-page-flag-dot" aria-hidden="true" />
-                            )}
-                          </p>
-                          <p className="profile-page-check-description">{item.note}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <ProfileActionItems items={actionItems} />
 
                 <div className="profile-page-card">
                   <div className="profile-page-card-row">

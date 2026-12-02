@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import AlumniProfileEditor from '../components/AlumniProfileEditor.js';
 import { SignInStatus } from '../components/SignInStatus.js';
 import { useAuth } from '../contexts/AuthContext.js';
 import { loadMyAlumniProfile, requestCornellClaim, startMyAlumniProfile } from '../lib/alumniAccount.js';
@@ -40,14 +41,7 @@ function AlumniAccount({ account }) {
     }
   }
 
-  if (profileId) {
-    return (
-      <SignInStatus title="Alumni Portal">
-        <p>Your alumni account is ready. Profile editing is coming soon.</p>
-        <a href="/portal">Back to Member Portal</a>
-      </SignInStatus>
-    );
-  }
+  if (profileId) return <AlumniProfileEditor key={profileId} />;
 
   return (
     <SignInStatus title="Set up your alumni account">
