@@ -17,9 +17,19 @@ test('accounts with no member record are told to attend an event', async () => {
   useAuth.mockReturnValue({ user: { id: 'u1' }, loading: false });
   loadMyProfile.mockResolvedValue({ member: null, points: 0 });
   render(<Profile />);
-  await screen.findByText(/Attend a URMC event to access the member portal/);
+  await screen.findByRole('heading', { name: 'No student record found' });
   expect(screen.getByRole('link', { name: /upcoming events/i }).getAttribute('href')).toBe('/events');
   expect(window.location.replace).not.toHaveBeenCalled();
+});
+
+test('personal accounts also get Cornell sign-in guidance on the profile route', async () => {
+  useAuth.mockReturnValue({ user: { id: 'u1' }, loading: false });
+  loadMyProfile.mockResolvedValue({ member: null, points: 0, requiresCornell: true });
+  render(<Profile />);
+  await screen.findByRole('heading', { name: 'Cornell account required' });
+  expect(screen.getByRole('button', { name: 'Choose a Cornell account' })).toBeTruthy();
+  expect(screen.getByRole('link', { name: 'Back to Member Portal' }).getAttribute('href')).toBe('/portal');
+  expect(screen.queryByRole('link', { name: /upcoming events/i })).toBeNull();
 });
 
 test('Points Tracker follows Action Items and shows semester points', async () => {

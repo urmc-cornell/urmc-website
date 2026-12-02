@@ -12,6 +12,8 @@ import TaDirectory from "./pages/Ta_directory.js";
 import Leaderboard from "./pages/Leaderboard.js";
 import Profile from "./pages/Profile.js";
 
+import MemberPortal from "./pages/MemberPortal.js";
+import AlumniProfile from "./pages/AlumniProfile.js";
 import AuthCallback from "./pages/AuthCallback.js";
 
 const PAGES = {
@@ -25,7 +27,9 @@ const PAGES = {
   '/sponsors': Sponsors,
   '/points': Points,
   '/leaderboard': Leaderboard,
+  '/portal': MemberPortal,
   '/profile': Profile,
+  '/alumni/profile': AlumniProfile,
 };
 
 function App() {

@@ -3,7 +3,7 @@ import "../styles/profile.css";
 import pinIcon from "../images/pin.svg";
 import "../styles/redesign-hero.css";
 import { useAuth } from "../contexts/AuthContext.js";
-import { NO_MEMBER_MESSAGE } from "../lib/auth.js";
+import { StudentAccessStatus } from "../components/SignInStatus.js";
 import { currentSemesterLabel } from "../lib/semester.js";
 import {
   loadMyProfile,
@@ -379,7 +379,7 @@ export default function Profile() {
     let active = true;
     setState({ loading: true, error: null, member: null, points: 0 });
     loadMyProfile()
-      .then(({ member, points, attendance }) => active && setState({ loading: false, error: null, member, points, attendance }))
+      .then(({ member, points, attendance, requiresCornell }) => active && setState({ loading: false, error: null, member, points, attendance, requiresCornell }))
       .catch((error) => active && setState({ loading: false, error: error.message, member: null, points: 0 }));
     return () => { active = false; };
   }, [userId]);
@@ -403,15 +403,7 @@ export default function Profile() {
   }
 
   if (!state.member) {
-    return (
-      <ProfileStatus title="Attend an event to get access">
-        <p className="profile-page-hello">{NO_MEMBER_MESSAGE}</p>
-        <p className="profile-page-hello">
-          <a href="/events">See upcoming events</a>. Already attended one?{" "}
-          <a href="mailto:urmc@cornell.edu">Contact URMC</a>.
-        </p>
-      </ProfileStatus>
-    );
+    return <StudentAccessStatus requiresCornell={state.requiresCornell} />;
   }
 
   const member = state.member;
