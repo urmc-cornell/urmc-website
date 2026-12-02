@@ -714,3 +714,13 @@ img.profile-page-photo {
   outline: 2px solid var(--page-gold);
   outline-offset: 3px;
 }
+
+.portal-email {
+  max-width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--page-ink-soft);
+  border-radius: 0.625rem;
+  background: var(--page-card-raised);
+  color: var(--page-ink);
+  font: inherit;
+}
